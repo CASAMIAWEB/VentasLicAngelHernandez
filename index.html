@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa MyA | Catálogo de Casas</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+
+  <header class="barra-superior">
+    <a href="index.html" class="marca">Casa MyA</a>
+    <div class="selector-moneda-barra">
+      <label for="moneda-barra">Moneda:</label>
+      <select id="moneda-barra" onchange="cambiarMoneda(this.value)">
+        <option value="MXN">MXN ($)</option>
+        <option value="USD">USD ($)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="encabezado-seccion">
+      <div>
+        <h1>Catálogo de Propiedades</h1>
+        <p>Filtra por texto, rango de precio, recámaras o método de pago y presiona <strong>Aplicar</strong>.</p>
+      </div>
+      <div class="acciones-encabezado">
+        <span class="contador-propiedades" id="contador-propiedades">Mostrando 0 propiedades</span>
+        <button type="button" class="btn-borrar-filtros" id="btn-borrar-filtros" onclick="borrarTodosLosFiltros()">
+          Borrar todos los filtros
+        </button>
+      </div>
+    </div>
+
+    <section class="panel-filtros" aria-label="Filtros y orden del catálogo">
+      <div class="grid-filtros">
+        <div class="campo-filtro">
+          <label for="filtro-texto">Buscar por texto</label>
+          <input type="text" id="filtro-texto" placeholder="Ej. Arboledas, portón..." onkeydown="if(event.key==='Enter'){event.preventDefault();aplicarFiltros();}" />
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtro-precio">Rango de precio</label>
+          <select id="filtro-precio">
+            <option value="">Todos los precios</option>
+            <option value="1m-1.5m">Hasta $1,500,000</option>
+            <option value="1.6m-2.5m">$1,600,000 a $2,500,000</option>
+            <option value="2.6m-3.5m">$2,600,000 a $3,500,000</option>
+            <option value="3.5m-plus">Más de $3,500,000</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtro-recamaras">Recámaras</label>
+          <select id="filtro-recamaras">
+            <option value="">Cualquiera</option>
+            <option value="2">2 recámaras</option>
+            <option value="3">3 recámaras</option>
+            <option value="4">4 recámaras</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtro-pago">Método de pago</label>
+          <select id="filtro-pago">
+            <option value="">Todos los métodos</option>
+            <option value="infonavit">Infonavit</option>
+            <option value="fovissste">Fovissste</option>
+            <option value="bancario">Crédito Hipotecario Bancario</option>
+            <option value="contado">Compra de Contado</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="orden-precio">Ordenar por precio</label>
+          <select id="orden-precio">
+            <option value="">Predeterminado</option>
+            <option value="menor-mayor">Menor a mayor</option>
+            <option value="mayor-menor">Mayor a menor</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-aplicar" onclick="aplicarFiltros()">Aplicar</button>
+      </div>
+    </section>
+
+    <div class="grid-casas" id="grid-catalogo"></div>
+    <div id="mensaje-vacio"></div>
+  </main>
+
+  <footer class="barra-contacto">
+    <p>
+      Contacto: <span>Tel / WhatsApp: +52 868 797 3665</span> | <span>Facebook: CasaMyA</span> | <span>Horario: Lun - Sáb 9:00 AM - 6:00 PM</span>
+    </p>
+  </footer>
+
+  <script src="inventario.js"></script>
+  <script>
+    let estadoAplicado = { texto: "", precio: "", recamaras: "", pago: "", orden: "" };
+
+    document.getElementById("moneda-barra").value = obtenerMonedaConfig();
+
+    function cambiarMoneda(valor) {
+      guardarMonedaConfig(valor);
+      renderizarCatalogo();
+    }
+
+    function extraerPrecioNumerico(precioTexto) {
+      const valor = parseFloat(String(precioTexto || "").replace(/[^0-9.]/g, ""));
+      return Number.isNaN(valor) ? 0 : valor;
+    }
+
+    function cumpleRangoPrecio(precioNum, rango) {
+      if (!rango) return true;
+      if (rango === "1m-1.5m") return precioNum >= 1000000 && precioNum <= 1500000;
+      if (rango === "1.6m-2.5m") return precioNum >= 1600000 && precioNum <= 2500000;
+      if (rango === "2.6m-3.5m") return precioNum >= 2600000 && precioNum <= 3500000;
+      if (rango === "3.5m-plus") return precioNum > 3500000;
+      return true;
+    }
+
+    function aplicarFiltros() {
+      estadoAplicado = {
+        texto: document.getElementById("filtro-texto").value,
+        precio: document.getElementById("filtro-precio").value,
+        recamaras: document.getElementById("filtro-recamaras").value,
+        pago: document.getElementById("filtro-pago").value,
+        orden: document.getElementById("orden-precio").value
+      };
+      actualizarBotonBorrar();
+      renderizarCatalogo();
+    }
+
+    function borrarTodosLosFiltros() {
+      document.getElementById("filtro-texto").value = "";
+      document.getElementById("filtro-precio").value = "";
+      document.getElementById("filtro-recamaras").value = "";
+      document.getElementById("filtro-pago").value = "";
+      document.getElementById("orden-precio").value = "";
+      estadoAplicado = { texto: "", precio: "", recamaras: "", pago: "", orden: "" };
+      actualizarBotonBorrar();
+      renderizarCatalogo();
+    }
+
+    function actualizarBotonBorrar() {
+      const activo = Object.values(estadoAplicado).some((v) => v.trim() !== "");
+      document.getElementById("btn-borrar-filtros").classList.toggle("visible", activo);
+    }
+
+    function renderizarCatalogo() {
+      const grid = document.getElementById("grid-catalogo");
+      const vacioBox = document.getElementById("mensaje-vacio");
+      const contador = document.getElementById("contador-propiedades");
+      grid.innerHTML = "";
+      vacioBox.innerHTML = "";
+
+      const q = estadoAplicado.texto.trim().toLowerCase();
+      const recDeseadas = estadoAplicado.recamaras ? parseInt(estadoAplicado.recamaras, 10) : null;
+
+      let propiedades = Object.entries(INVENTARIO_CASAS).filter(([id, casa]) => {
+        const precioNum = extraerPrecioNumerico(casa.precio);
+        const recMatch = String(casa.recamaras || "").match(/\d+/);
+        const recNum = recMatch ? parseInt(recMatch[0], 10) : null;
+
+        const textoCompleto = [id, casa.nombre, casa.estadoEtiqueta, casa.ubicacion, casa.descripcion, ...(casa.extras || []), ...(casa.creditos || [])].join(" ").toLowerCase();
+        const okTexto = !q || textoCompleto.includes(q);
+        const okPrecio = cumpleRangoPrecio(precioNum, estadoAplicado.precio);
+        const okRec = recDeseadas === null || recNum === recDeseadas;
+        const okPago = !estadoAplicado.pago || (casa.creditos || []).some((c) => c.toLowerCase().includes(estadoAplicado.pago));
+
+        return okTexto && okPrecio && okRec && okPago;
+      });
+
+      if (estadoAplicado.orden === "menor-mayor") {
+        propiedades.sort(([, a], [, b]) => extraerPrecioNumerico(a.precio) - extraerPrecioNumerico(b.precio));
+      } else if (estadoAplicado.orden === "mayor-menor") {
+        propiedades.sort(([, a], [, b]) => extraerPrecioNumerico(b.precio) - extraerPrecioNumerico(a.precio));
+      }
+
+      contador.textContent = `Mostrando ${propiedades.length} ${propiedades.length === 1 ? "propiedad" : "propiedades"}`;
+
+      if (propiedades.length === 0) {
+        vacioBox.innerHTML = `
+          <div class="sin-resultados">
+            <h3>No se encontraron propiedades con esos filtros</h3>
+            <p>Cambia los criterios o presiona <strong>Borrar todos los filtros</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      propiedades.forEach(([id, casa]) => {
+        const fotoPortada = (casa.galeria && casa.galeria[0]) ? casa.galeria[0].src : "imagenes/presentacion.jpeg";
+        const creditosRapidos = (casa.creditos && casa.creditos.length > 0) ? casa.creditos.join(" · ") : "Consultar opciones";
+        const totalVistas = obtenerConteoVisualizar(id);
+
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta-casa";
+        tarjeta.innerHTML = `
+          <div class="portada-casa">
+            <span class="etiqueta-estado">${casa.estadoEtiqueta || "Disponible"}</span>
+            <img src="${fotoPortada}" alt="${casa.nombre}" />
+          </div>
+          <div class="info-casa">
+            <div>
+              <div class="precio">${formatearPrecioEnMoneda(casa.precio)}</div>
+              <div class="titulo-casa">${casa.nombre}</div>
+              <div class="ubicacion-corta">${casa.ubicacion}</div>
+              <div class="resumen-ficha">
+                <span class="pill-dato">${casa.recamaras}</span>
+                <span class="pill-dato">${casa.banos}</span>
+                <span class="pill-dato">${casa.medidas}</span>
+                <span class="pill-dato">${casa.cochera}</span>
+              </div>
+              <div class="pagos-resumen">
+                <strong>Créditos / Pagos:</strong> ${creditosRapidos}
+              </div>
+            </div>
+            <a href="propiedad.html?id=${encodeURIComponent(id)}"
+               class="btn-visualizar"
+               onclick="registrarClickVisualizar('${id}')">VISUALIZAR</a>
+            <span class="contador-vistas-ojo" title="Veces que se ha presionado VISUALIZAR">
+              <svg class="ojo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <g class="parpado-animado">
+                  <path fill="none" stroke="#1b7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12s4-7 10.5-7 10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" />
+                </g>
+                <circle class="pupila-animada" cx="12" cy="12" r="3" fill="#1b7a3d" />
+              </svg>
+              <span>${totalVistas}</span>
+            </span>
+          </div>
+        `;
+        grid.appendChild(tarjeta);
+      });
+    }
+
+    renderizarCatalogo();
+  </script>
+</body>
+</html>
