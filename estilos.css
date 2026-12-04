@@ -1,0 +1,687 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("imagenes/fondo-casa.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #ffffff;
+  padding-bottom: 85px;
+}
+
+.pagina-propiedad {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)), url("imagenes/fondo-casa.jpeg");
+  padding-bottom: 90px;
+}
+
+/* Barra superior mínima */
+.barra-superior {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(20, 20, 20, 0.9);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 30px;
+  border-bottom: 2px solid #1b7a3d;
+  z-index: 30;
+}
+
+.marca {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.selector-moneda-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #f0f0f0;
+}
+
+.selector-moneda-barra select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #1b7a3d;
+  background-color: #ffffff;
+  color: #111111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Contenedores */
+.contenedor {
+  max-width: 1380px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.encabezado-seccion {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #222222;
+  padding: 22px 26px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.encabezado-seccion h1 {
+  color: #1b7a3d;
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.encabezado-seccion p {
+  color: #444444;
+  font-size: 15px;
+}
+
+.acciones-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contador-propiedades {
+  background-color: #f0f5f2;
+  color: #1b7a3d;
+  border: 1px solid #b8d8c3;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.btn-borrar-filtros {
+  background-color: #d93025;
+  color: #ffffff;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  display: none;
+  transition: background-color 0.2s;
+}
+
+.btn-borrar-filtros.visible {
+  display: inline-block;
+}
+
+.btn-borrar-filtros:hover {
+  background-color: #b5231a;
+}
+
+/* Filtros */
+.panel-filtros {
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #222222;
+  padding: 20px 24px;
+  border-radius: 14px;
+  margin-bottom: 26px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.grid-filtros {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.campo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-filtro label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #1b7a3d;
+  text-transform: uppercase;
+}
+
+.campo-filtro input,
+.campo-filtro select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #222222;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.campo-filtro input:focus,
+.campo-filtro select:focus {
+  border-color: #1b7a3d;
+  box-shadow: 0 0 0 2px rgba(27, 122, 61, 0.16);
+}
+
+.btn-aplicar {
+  background-color: #1b7a3d;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  height: 39px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.btn-aplicar:hover {
+  background-color: #145e2e;
+}
+
+/* Grid de casas */
+.grid-casas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.tarjeta-casa {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #222222;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.tarjeta-casa:hover {
+  transform: translateY(-4px);
+}
+
+.portada-casa {
+  position: relative;
+  height: 195px;
+  background-color: #d8dee4;
+}
+
+.portada-casa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.etiqueta-estado {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(20, 20, 20, 0.85);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.info-casa {
+  position: relative;
+  padding: 18px 18px 46px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.precio {
+  font-size: 21px;
+  font-weight: bold;
+  color: #1b7a3d;
+  margin-bottom: 4px;
+}
+
+.titulo-casa {
+  font-size: 17px;
+  font-weight: bold;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.ubicacion-corta {
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 12px;
+}
+
+.resumen-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.pill-dato {
+  background-color: #f0f5f2;
+  color: #1b7a3d;
+  border: 1px solid #cce0d3;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.pagos-resumen {
+  font-size: 12px;
+  color: #333333;
+  border-top: 1px solid #e6e6e6;
+  padding-top: 10px;
+  margin-bottom: 14px;
+}
+
+.pagos-resumen strong {
+  color: #111111;
+}
+
+.btn-visualizar {
+  display: block;
+  text-align: center;
+  background-color: #1b7a3d;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  transition: background-color 0.2s;
+}
+
+.btn-visualizar:hover {
+  background-color: #145e2e;
+}
+
+/* Ojo parpadeante de vistas */
+.contador-vistas-ojo {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f0f5f2;
+  color: #1b7a3d;
+  border: 1px solid #cce0d3;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  user-select: none;
+}
+
+.ojo-svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  overflow: visible;
+}
+
+.parpado-animado {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: parpadeoOjo 4s infinite ease-in-out;
+}
+
+.pupila-animada {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: parpadeoPupila 4s infinite ease-in-out;
+}
+
+@keyframes parpadeoOjo {
+  0%, 88%, 100% { transform: scaleY(1); }
+  92% { transform: scaleY(0.08); }
+  96% { transform: scaleY(1); }
+}
+
+@keyframes parpadeoPupila {
+  0%, 88%, 100% { opacity: 1; transform: scaleY(1); }
+  92% { opacity: 0; transform: scaleY(0.1); }
+  96% { opacity: 1; transform: scaleY(1); }
+}
+
+.sin-resultados {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #222222;
+  border-radius: 14px;
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  margin-top: 10px;
+}
+
+.sin-resultados h3 {
+  font-size: 20px;
+  color: #111111;
+  margin-bottom: 8px;
+}
+
+.sin-resultados p {
+  font-size: 14px;
+  color: #555555;
+}
+
+/* Detalle propiedad.html */
+.contenedor-detalle {
+  max-width: 1160px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+.btn-volver-catalogo {
+  display: inline-block;
+  margin-bottom: 16px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.btn-volver-catalogo:hover {
+  background-color: #ffffff;
+}
+
+.tarjeta-propiedad {
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #222222;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.zona-visual {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 22px;
+  margin-bottom: 26px;
+  align-items: start;
+}
+
+.foto-grande-marco {
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #e6eaee;
+  height: 430px;
+  border: 2px solid #dcdcdc;
+}
+
+.foto-grande-marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.galeria-lateral {
+  background-color: #f4f7f5;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #dce6df;
+}
+
+.galeria-lateral h3 {
+  font-size: 15px;
+  color: #1b7a3d;
+  margin-bottom: 4px;
+}
+
+.galeria-lateral p.ayuda-zoom {
+  font-size: 12px;
+  color: #555555;
+  margin-bottom: 14px;
+}
+
+.grid-fotos-extra {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  overflow: visible;
+}
+
+.miniatura-zoom {
+  position: relative;
+  height: 145px;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s;
+  z-index: 1;
+}
+
+.miniatura-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+
+.miniatura-zoom.activa {
+  border-color: #1b7a3d;
+}
+
+.miniatura-zoom:hover {
+  transform: scale(1.65);
+  z-index: 50;
+  border-color: #1b7a3d;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+.pie-miniatura {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 4px 6px;
+  text-align: center;
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+  pointer-events: none;
+}
+
+.cabecera-casa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e2e2;
+  margin-bottom: 22px;
+}
+
+.cabecera-casa h1 {
+  font-size: 30px;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.ubicacion-casa {
+  font-size: 15px;
+  color: #444444;
+  font-weight: bold;
+}
+
+.caja-precio {
+  text-align: right;
+}
+
+.caja-precio .precio-valor {
+  font-size: 30px;
+  font-weight: bold;
+  color: #1b7a3d;
+}
+
+.caja-precio .precio-sub {
+  font-size: 13px;
+  color: #666666;
+}
+
+.grid-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ficha-dato {
+  background-color: #f4f7f5;
+  border-left: 4px solid #1b7a3d;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+.ficha-dato span {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #1b7a3d;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.ficha-dato strong {
+  font-size: 15px;
+  color: #222222;
+  line-height: 1.4;
+  display: block;
+}
+
+.grid-info-creditos {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+}
+
+.panel-detalle {
+  background-color: #fafafa;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.panel-detalle h2 {
+  font-size: 19px;
+  color: #1b7a3d;
+  margin-bottom: 12px;
+}
+
+.panel-detalle p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #333333;
+  margin-bottom: 14px;
+}
+
+.lista-caracteristicas {
+  padding-left: 18px;
+  color: #333333;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lista-creditos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lista-creditos li {
+  background-color: #eef6f0;
+  border: 1px solid #c4decb;
+  color: #145e2e;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 11px 14px;
+  border-radius: 8px;
+}
+
+/* Footer */
+.barra-contacto {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  color: #111111;
+  text-align: center;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  z-index: 25;
+}
+
+.barra-contacto p {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.barra-contacto span {
+  font-weight: normal;
+  margin: 0 10px;
+}
+
+/* Responsive */
+@media (max-width: 1220px) {
+  .grid-filtros { grid-template-columns: repeat(3, 1fr); }
+  .btn-aplicar { grid-column: span 3; }
+}
+
+@media (max-width: 1150px) {
+  .grid-casas { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .zona-visual,
+  .grid-info-creditos { grid-template-columns: 1fr; }
+  .foto-grande-marco { height: 290px; }
+  .caja-precio { text-align: left; }
+  .miniatura-zoom:hover { transform: scale(1.25); }
+}
+
+@media (max-width: 640px) {
+  .grid-filtros { grid-template-columns: 1fr; }
+  .btn-aplicar { grid-column: span 1; }
+  .grid-casas { grid-template-columns: 1fr; }
+}
