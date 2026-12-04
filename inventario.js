@@ -2,14 +2,14 @@ const INVENTARIO_CASAS = {
   "casa-magisterial1": {
     nombre: "Casa en Venta en Col. Magisterial",
     estadoEtiqueta: "¡PREVENTA!",
-    ubicacion: "Col. Magisterial · Citas al 868 797 3665",
+    ubicacion: "Col. Magisterial · Citas al (868)-153-4144",
     precio: "$2,750,000 MXN",
-    subprecio: "¡Aplica Infonavit Total, Bancario y Contado! · Citas: 868 797 3665",
+    subprecio: "¡Aplica Infonavit Total, Bancario y Contado! · Citas: (868)-153-4144",
     recamaras: "3 Recámaras",
     banos: "2.5 Baños",
     medidas: "Terreno: 6.96 x 25 m · Construcción: 161.30 m²",
     cochera: "Para 2 autos",
-    descripcion: "Casa en venta en Col. Magisterial con excelente distribución, amplios espacios en sala, comedor y cocina, además de recámara principal con baño y clóset vestidor. Agenda tu cita al 868 797 3665.",
+    descripcion: "Casa en venta en Col. Magisterial con excelente distribución, amplios espacios en sala, comedor y cocina, además de recámara principal con baño y clóset vestidor. Agenda tu cita al (868)-153-4144.",
     extras: [
       "Sala, comedor y cocina",
       "Recámara principal con baño completo y clóset vestidor",
@@ -18,7 +18,7 @@ const INVENTARIO_CASAS = {
       "Área de lavandería",
       "Cochera para 2 autos",
       "Terreno de 6.96 x 25 m y 161.30 m² de construcción",
-      "Citas e informes: 868 797 3665"
+      "Citas e informes: (868)-153-4144"
     ],
     creditos: [
       "Crédito Infonavit Total",
@@ -33,14 +33,14 @@ const INVENTARIO_CASAS = {
   "casa-arboledas1": {
     nombre: "Casa en Venta en Arboledas",
     estadoEtiqueta: "Compra de Terceros",
-    ubicacion: "Arboledas · Citas al 868 797 3665",
+    ubicacion: "Arboledas · Citas al (868)-153-4144",
     precio: "$3,200,000 MXN",
-    subprecio: "¡Aplica todos los créditos! · Citas: 868 797 3665",
+    subprecio: "¡Aplica todos los créditos! · Citas: (868)-153-4144",
     recamaras: "4 Recámaras",
     banos: "3.5 Baños",
     medidas: "Consultar medidas al agendar cita",
     cochera: "Para un auto con portón eléctrico",
-    descripcion: "Amplia residencia de dos plantas en Arboledas, con recámara en planta baja, estancia en planta alta y excelente distribución familiar. Agenda tu cita al 868 797 3665.",
+    descripcion: "Amplia residencia de dos plantas en Arboledas, con recámara en planta baja, estancia en planta alta y excelente distribución familiar. Agenda tu cita al (868)-153-4144.",
     extras: [
       "Planta baja: Sala, comedor, cocina y lavandería",
       "Planta baja: 1 recámara y 1.5 baños",
@@ -48,7 +48,7 @@ const INVENTARIO_CASAS = {
       "Planta alta: 2 recámaras con clóset",
       "Planta alta: 1 recámara principal con clóset vestidor y baño completo",
       "Planta alta: Estancia y 1 baño compartido",
-      "Citas e informes: 868 797 3665"
+      "Citas e informes: (868)-153-4144"
     ],
     creditos: [
       "Crédito Infonavit",
@@ -70,14 +70,14 @@ const INVENTARIO_CASAS = {
   "casa-bagdad1": {
     nombre: "Casa Nueva en Venta en Fracc. Bagdad (2 Recámaras)",
     estadoEtiqueta: "¡CASA NUEVA!",
-    ubicacion: "Fracc. Bagdad, Ciudad Industrial · Citas al 868 797 3665",
+    ubicacion: "Fracc. Bagdad, Ciudad Industrial · Citas al (868)-153-4144",
     precio: "$1,460,000 MXN",
-    subprecio: "¡Aplica Infonavit Total, Bancario y Contado! · Citas: 868 797 3665",
+    subprecio: "¡Aplica Infonavit Total, Bancario y Contado! · Citas: (868)-153-4144",
     recamaras: "2 Recámaras",
     banos: "1.5 Baños",
     medidas: "Terreno: 7 x 15 m",
     cochera: "Consultar al agendar cita",
-    descripcion: "Casa nueva en venta en Fracc. Bagdad, zona Ciudad Industrial, equipada con vitropiso y rejas de protección. Cuenta con 2 recámaras, 1.5 baños y espacio para sala, comedor y cocina. Agenda tu cita al 868 797 3665.",
+    descripcion: "Casa nueva en venta en Fracc. Bagdad, zona Ciudad Industrial, equipada con vitropiso y rejas de protección. Cuenta con 2 recámaras, 1.5 baños y espacio para sala, comedor y cocina. Agenda tu cita al (868)-153-4144.",
     extras: [
       "2 recámaras",
       "1.5 baños",
@@ -86,7 +86,7 @@ const INVENTARIO_CASAS = {
       "Acabados con vitropiso",
       "Terreno de 7 x 15 m",
       "Ubicación en Ciudad Industrial: https://maps.app.goo.gl/nZY36rPqd7ryqpR59",
-      "Citas e informes: 868 797 3665"
+      "Citas e informes: (868)-153-4144"
     ],
     creditos: [
       "Crédito Infonavit Total",
@@ -106,14 +106,14 @@ const INVENTARIO_CASAS = {
   "casa-bagdad2": {
     nombre: "Casa Nueva en Venta en Fracc. Bagdad (3 Recámaras)",
     estadoEtiqueta: "¡CASA NUEVA!",
-    ubicacion: "Fracc. Bagdad, Ciudad Industrial · Citas al 868 797 3665",
+    ubicacion: "Fracc. Bagdad, Ciudad Industrial · Citas al (868)-153-4144",
     precio: "$1,580,000 MXN",
-    subprecio: "¡Aplica Infonavit Total, Bancario y Contado! · Citas: 868 797 3665",
+    subprecio: "¡Aplica Infonavit Total, Bancario y Contado! · Citas: (868)-153-4144",
     recamaras: "3 Recámaras",
     banos: "1.5 Baños",
     medidas: "Terreno: 7 x 15 m",
     cochera: "Consultar al agendar cita",
-    descripcion: "Casa nueva en venta en Fracc. Bagdad, zona Ciudad Industrial, equipada con vitropiso y rejas de protección. Cuenta con 3 recámaras, 1.5 baños y espacio para sala, comedor y cocina. Agenda tu cita al 868 797 3665.",
+    descripcion: "Casa nueva en venta en Fracc. Bagdad, zona Ciudad Industrial, equipada con vitropiso y rejas de protección. Cuenta con 3 recámaras, 1.5 baños y espacio para sala, comedor y cocina. Agenda tu cita al (868)-153-4144.",
     extras: [
       "3 recámaras",
       "1.5 baños",
@@ -122,7 +122,7 @@ const INVENTARIO_CASAS = {
       "Acabados con vitropiso",
       "Terreno de 7 x 15 m",
       "Ubicación en Ciudad Industrial: https://maps.app.goo.gl/nZY36rPqd7ryqpR59",
-      "Citas e informes: 868 797 3665"
+      "Citas e informes: (868)-153-4144"
     ],
     creditos: [
       "Crédito Infonavit Total",
