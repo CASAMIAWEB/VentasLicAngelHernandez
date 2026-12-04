@@ -133,7 +133,7 @@ body {
   background-color: #b5231a;
 }
 
-/* Filtros */
+/* Filtros automáticos en 5 columnas */
 .panel-filtros {
   background-color: rgba(255, 255, 255, 0.96);
   color: #222222;
@@ -145,7 +145,7 @@ body {
 
 .grid-filtros {
   display: grid;
-  grid-template-columns: repeat(5, 1fr) auto;
+  grid-template-columns: repeat(5, 1fr);
   gap: 14px;
   align-items: end;
 }
@@ -179,24 +179,6 @@ body {
 .campo-filtro select:focus {
   border-color: #1b7a3d;
   box-shadow: 0 0 0 2px rgba(27, 122, 61, 0.16);
-}
-
-.btn-aplicar {
-  background-color: #1b7a3d;
-  color: #ffffff;
-  border: none;
-  padding: 10px 22px;
-  height: 39px;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 14px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s;
-}
-
-.btn-aplicar:hover {
-  background-color: #145e2e;
 }
 
 /* Grid de casas */
@@ -323,7 +305,7 @@ body {
   background-color: #145e2e;
 }
 
-/* Ojo parpadeante de vistas */
+/* Ojo parpadeante de vistas en esquina inferior derecha */
 .contador-vistas-ojo {
   position: absolute;
   right: 14px;
@@ -362,15 +344,30 @@ body {
 }
 
 @keyframes parpadeoOjo {
-  0%, 88%, 100% { transform: scaleY(1); }
-  92% { transform: scaleY(0.08); }
-  96% { transform: scaleY(1); }
+  0%, 88%, 100% {
+    transform: scaleY(1);
+  }
+  92% {
+    transform: scaleY(0.08);
+  }
+  96% {
+    transform: scaleY(1);
+  }
 }
 
 @keyframes parpadeoPupila {
-  0%, 88%, 100% { opacity: 1; transform: scaleY(1); }
-  92% { opacity: 0; transform: scaleY(0.1); }
-  96% { opacity: 1; transform: scaleY(1); }
+  0%, 88%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  92% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  96% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
 }
 
 .sin-resultados {
@@ -663,25 +660,36 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 1220px) {
-  .grid-filtros { grid-template-columns: repeat(3, 1fr); }
-  .btn-aplicar { grid-column: span 3; }
-}
-
 @media (max-width: 1150px) {
-  .grid-casas { grid-template-columns: repeat(2, 1fr); }
+  .grid-filtros {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-casas {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 900px) {
   .zona-visual,
-  .grid-info-creditos { grid-template-columns: 1fr; }
-  .foto-grande-marco { height: 290px; }
-  .caja-precio { text-align: left; }
-  .miniatura-zoom:hover { transform: scale(1.25); }
+  .grid-info-creditos {
+    grid-template-columns: 1fr;
+  }
+  .foto-grande-marco {
+    height: 290px;
+  }
+  .caja-precio {
+    text-align: left;
+  }
+  .miniatura-zoom:hover {
+    transform: scale(1.25);
+  }
 }
 
 @media (max-width: 640px) {
-  .grid-filtros { grid-template-columns: 1fr; }
-  .btn-aplicar { grid-column: span 1; }
-  .grid-casas { grid-template-columns: 1fr; }
+  .grid-filtros {
+    grid-template-columns: 1fr;
+  }
+  .grid-casas {
+    grid-template-columns: 1fr;
+  }
 }
