@@ -23,7 +23,7 @@
     <div class="encabezado-seccion">
       <div>
         <h1>Catálogo de Propiedades</h1>
-        <p>Filtra por texto, rango de precio, recámaras o método de pago y presiona <strong>Aplicar</strong>.</p>
+        <p>Escribe o selecciona cualquier filtro para actualizar los resultados al instante.</p>
       </div>
       <div class="acciones-encabezado">
         <span class="contador-propiedades" id="contador-propiedades">Mostrando 0 propiedades</span>
@@ -37,12 +37,12 @@
       <div class="grid-filtros">
         <div class="campo-filtro">
           <label for="filtro-texto">Buscar por texto</label>
-          <input type="text" id="filtro-texto" placeholder="Ej. Arboledas, portón..." onkeydown="if(event.key==='Enter'){event.preventDefault();aplicarFiltros();}" />
+          <input type="text" id="filtro-texto" placeholder="Ej. Arboledas, portón..." oninput="aplicarFiltros()" />
         </div>
 
         <div class="campo-filtro">
           <label for="filtro-precio">Rango de precio</label>
-          <select id="filtro-precio">
+          <select id="filtro-precio" onchange="aplicarFiltros()">
             <option value="">Todos los precios</option>
             <option value="1m-1.5m">Hasta $1,500,000</option>
             <option value="1.6m-2.5m">$1,600,000 a $2,500,000</option>
@@ -53,7 +53,7 @@
 
         <div class="campo-filtro">
           <label for="filtro-recamaras">Recámaras</label>
-          <select id="filtro-recamaras">
+          <select id="filtro-recamaras" onchange="aplicarFiltros()">
             <option value="">Cualquiera</option>
             <option value="2">2 recámaras</option>
             <option value="3">3 recámaras</option>
@@ -63,7 +63,7 @@
 
         <div class="campo-filtro">
           <label for="filtro-pago">Método de pago</label>
-          <select id="filtro-pago">
+          <select id="filtro-pago" onchange="aplicarFiltros()">
             <option value="">Todos los métodos</option>
             <option value="infonavit">Infonavit</option>
             <option value="fovissste">Fovissste</option>
@@ -74,14 +74,12 @@
 
         <div class="campo-filtro">
           <label for="orden-precio">Ordenar por precio</label>
-          <select id="orden-precio">
+          <select id="orden-precio" onchange="aplicarFiltros()">
             <option value="">Predeterminado</option>
             <option value="menor-mayor">Menor a mayor</option>
             <option value="mayor-menor">Mayor a menor</option>
           </select>
         </div>
-
-        <button type="button" class="btn-aplicar" onclick="aplicarFiltros()">Aplicar</button>
       </div>
     </section>
 
